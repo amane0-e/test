@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BLACK & RED | 現代雙欄經典重塑</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #0b0b0e;
+    }
+    
+    .pill-header {
+      background: linear-gradient(180deg, #321015 0%, #1a080a 50%, #0e0405 100%);
+      border: 1px solid #5a1520;
+      box-shadow: inset 0 1px 0 rgba(255, 80, 100, 0.35), 0 3px 6px rgba(0, 0, 0, 0.6);
+    }
+
+    .nav-gradient {
+      background: linear-gradient(180deg, #1f1f26 0%, #111116 50%, #07070a 100%);
+      border-top: 1px solid #2d2d38;
+      border-bottom: 2px solid #b3001e;
+    }
+
+    .nav-tab-active {
+      background: linear-gradient(180deg, #b3001e 0%, #700010 100%);
+      box-shadow: inset 0 1px 1px rgba(255, 120, 140, 0.5), 0 -2px 8px rgba(179, 0, 30, 0.4);
+    }
+
+    .btn-gradient {
+      background: linear-gradient(180deg, #d31027 0%, #8b0014 100%);
+      border: 1px solid #ea2038;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 2px 4px rgba(0, 0, 0, 0.5);
+    }
+    .btn-gradient:hover {
+      background: linear-gradient(180deg, #ea2038 0%, #a8001a 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 0 10px rgba(234, 32, 56, 0.5);
+    }
+  </style>
+</head>
+
+<body class="text-zinc-300 min-h-screen flex flex-col justify-between antialiased selection:bg-rose-700 selection:text-white">
+
+  <!-- 中央主內容容器（復刻經典固定/限寬雙欄結構） -->
+  <div class="w-full max-w-[960px] mx-auto bg-[#141419] shadow-[0_0_40px_rgba(0,0,0,0.85)] border-x border-[#262630] flex-grow flex flex-col my-0 sm:my-3">
+
+    <!-- 1. 頂部 Banner 區塊 (完全復刻原圖標題與口號結構) -->
+    <header class="banner-bg h-44 sm:h-52 px-8 flex flex-col justify-center relative overflow-hidden">
+      <!-- 柔和黑紅光暈 -->
+      <div class="relative z-10">
+        <h1 class="text-3xl sm:text-4xl font-extrabold tracking-wider text-white drop-shadow-md">
+          BLACK <span class="text-rose-500 font-light">&</span> RED
+        </h1>
+        <p class="text-xs sm:text-sm text-zinc-300 mt-1.5 tracking-wide font-medium drop-shadow">
+          Company Slogan Goes Here
+        </p>
+      </div>
+    </header>
+
+    <!-- 2. 導覽列 (Home, Blog, Gallery, About, Contact) -->
+    <nav class="nav-gradient px-4 flex items-center h-12">
+      <center><div class="flex space-x-1 sm:space-x-2 text-sm font-semibold">
+        <a href="#home" class="nav-tab-active text-white px-5 sm:px-7 py-2 rounded-t-sm transition">
+          Home
+        </a>
+        <a href="#blog" class="text-zinc-300 hover:text-white hover:bg-zinc-800/80 px-4 sm:px-6 py-2 rounded-t-sm transition">
+          Blog
+        </a>
+        <a href="#gallery" class="text-zinc-300 hover:text-white hover:bg-zinc-800/80 px-4 sm:px-6 py-2 rounded-t-sm transition">
+          Gallery
+        </a>
+        <a href="#about" class="text-zinc-300 hover:text-white hover:bg-zinc-800/80 px-4 sm:px-6 py-2 rounded-t-sm transition">
+          About
+        </a>
+        <a href="#contact" class="text-zinc-300 hover:text-white hover:bg-zinc-800/80 px-4 sm:px-6 py-2 rounded-t-sm transition">
+          Contact
+        </a>
+      </div></center>
+    </nav>
+
+    <!-- 3. 雙欄主內容區 -->
+    <main class="grid grid-cols-1 md:grid-cols-12 gap-8 p-6 sm:p-8 bg-[#121217]">
+
+      <!-- ================= 左欄 (Sidebar) ================= -->
+      <aside class="md:col-span-4 space-y-7">
+
+        <!-- 模組 A: Customer Login (復刻左側橢圓漸層標題與輸入框) -->
+        <section class="space-y-3.5">
+          <div class="pill-header rounded-full py-1.5 px-4 inline-block w-48 text-center">
+            <h2 class="text-sm font-bold text-white tracking-wide flex items-center justify-center gap-1.5">
+              <i class="fa-solid fa-lock text-[11px] text-rose-500"></i>
+              Customer Login
+            </h2>
+          </div>
+
+          <form id="loginForm" onsubmit="handleLogin(event)" class="space-y-3 pt-1">
+            <div id="loginInputs" class="space-y-2.5">
+              <div>
+                <label class="block text-xs font-semibold text-zinc-300 mb-1">Login Name:</label>
+                <input type="text" id="username" required
+                       class="w-full bg-[#1b1b22] border border-[#333342] focus:border-rose-600 focus:outline-none focus:ring-1 focus:ring-rose-600 text-xs px-2.5 py-1.5 text-zinc-100 rounded transition">
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-zinc-300 mb-1">Password:</label>
+                <input type="password" id="password" required
+                       class="w-full bg-[#1b1b22] border border-[#333342] focus:border-rose-600 focus:outline-none focus:ring-1 focus:ring-rose-600 text-xs px-2.5 py-1.5 text-zinc-100 rounded transition">
+              </div>
+
+              <div class="pt-1 flex items-center gap-3">
+                <button type="submit" 
+                        class="btn-gradient text-white text-xs font-bold px-4 py-1.5 rounded active:scale-95 transition">
+                  Login
+                </button>
+              </div>
+
+              <div>
+                <a href="javascript:void(0)" onclick="notifyMessage('密碼重設指引已寄送至您的登記信箱')" 
+                   class="text-[11px] text-rose-400 hover:text-rose-300 underline transition">
+                  Forgot your password?
+                </a>
+              </div>
+            </div>
+
+            <!-- 登入成功反饋狀態 -->
+            <div id="loginSuccessBlock" class="hidden p-3 rounded bg-zinc-900 border border-rose-900/60 text-xs space-y-2">
+              <p class="text-emerald-400 font-semibold"><i class="fa-solid fa-check-circle mr-1"></i> 登入成功</p>
+              <p class="text-zinc-300 text-[11px]">歡迎回來，<span id="userEcho" class="font-bold text-white"></span></p>
+              <button type="button" onclick="handleLogout()" class="text-[11px] text-rose-400 hover:underline">登出系統</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- 模組 B: Company News (復刻帶底線與日期的經典新聞列表) -->
+        <section class="space-y-3.5 pt-2">
+          <div class="pill-header rounded-full py-1.5 px-4 inline-block w-48 text-center">
+            <h2 class="text-sm font-bold text-white tracking-wide flex items-center justify-center gap-1.5">
+              <i class="fa-solid fa-newspaper text-[11px] text-rose-500"></i>
+              Company News
+            </h2>
+          </div>
+
+          <div class="space-y-4 text-xs">
+
+            <div>
+              <p class="font-bold text-white text-[13px]">June 23, 2026</p>
+              <a href="javascript:void(0)" onclick="notifyMessage('開啟新聞：June 23, 2026')" 
+                 class="text-rose-400 hover:text-rose-300 underline leading-relaxed block mt-0.5">
+                Tempus in, lacus. Duis tempor posuere diam. Suspendisse vel tellus quis nunc malesuada porta. ...
+              </a>
+            </div>
+
+            <div>
+              <p class="font-bold text-white text-[13px]">March 4, 2026</p>
+              <a href="javascript:void(0)" onclick="notifyMessage('開啟新聞：March 4, 2026')" 
+                 class="text-rose-400 hover:text-rose-300 underline leading-relaxed block mt-0.5">
+                Nulla id magna sed dolor sollicitudin laoreet, tempus in, lacus. Duis tempor posuere diam...
+              </a>
+            </div>
+
+            <div>
+              <p class="font-bold text-white text-[13px]">February 18, 2026</p>
+              <a href="javascript:void(0)" onclick="notifyMessage('開啟新聞：February 18, 2026')" 
+                 class="text-rose-400 hover:text-rose-300 underline leading-relaxed block mt-0.5">
+                Lorem ipsum dolor sit amet, consectetuer adipiscing elit. ...
+              </a>
+            </div>
+
+            <div>
+              <p class="font-bold text-white text-[13px]">February 12, 2026</p>
+              <a href="javascript:void(0)" onclick="notifyMessage('開啟新聞：February 12, 2026')" 
+                 class="text-rose-400 hover:text-rose-300 underline leading-relaxed block mt-0.5">
+                Sed dolor sollicitudin laoreet, tempus in, lacus. Duis tempor posuere diam. Suspendisse
+              </a>
+            </div>
+
+            <div>
+              <p class="font-bold text-white text-[13px]">February 1, 2026</p>
+              <a href="javascript:void(0)" onclick="notifyMessage('開啟新聞：February 1, 2026')" 
+                 class="text-rose-400 hover:text-rose-300 underline leading-relaxed block mt-0.5">
+                Ipsum dolor sit amet, consectetuer adipiscing elit. In nec ...
+              </a>
+            </div>
+
+          </div>
+        </section>
+
+      </aside>
+
+      <!-- ================= 右欄 (Main Content) ================= -->
+      <section class="md:col-span-8 space-y-7 md:pl-2">
+
+        <!-- 文章 1: Welcome to Our Website! -->
+        <article class="space-y-2 border-b border-[#252530] pb-6">
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+            Welcome to Our Website!
+          </h2>
+          <h3 class="text-xs font-bold text-rose-500 uppercase tracking-widest pt-0.5">
+            METAMORPHOSIS DESIGN
+          </h3>
+          <p class="text-xs sm:text-[13px] text-zinc-300 leading-relaxed pt-1.5">
+            Dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat. Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat...
+          </p>
+          <!-- 復刻原圖右下角 Comments(2) 21.02 格式 -->
+          <div class="flex justify-end items-center gap-1.5 text-xs text-zinc-400 pt-2 font-mono">
+            <span class="inline-block w-1 h-1 bg-rose-500 rounded-full"></span>
+            <button onclick="notifyMessage('打開文章 1 留言區 (2則留言)')" class="text-rose-400 hover:text-rose-300 hover:underline">
+              Comments(2)
+            </button>
+            <span class="text-zinc-600">|</span>
+            <span class="text-zinc-400">21.02.</span>
+          </div>
+        </article>
+
+        <!-- 文章 2: FREE WEBSITE TEMPLATES -->
+        <article class="space-y-2 border-b border-[#252530] pb-6">
+          <h2 class="text-base sm:text-lg font-bold text-white tracking-wide uppercase">
+            FREE WEBSITE TEMPLATES
+          </h2>
+          <p class="text-xs sm:text-[13px] text-zinc-300 leading-relaxed pt-1">
+            Sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat. Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat. Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat...
+          </p>
+          <div class="flex justify-end items-center gap-1.5 text-xs text-zinc-400 pt-2 font-mono">
+            <span class="inline-block w-1 h-1 bg-rose-500 rounded-full"></span>
+            <button onclick="notifyMessage('打開文章 2 留言區 (8則留言)')" class="text-rose-400 hover:text-rose-300 hover:underline">
+              Comments(8)
+            </button>
+            <span class="text-zinc-600">|</span>
+            <span class="text-zinc-400">13.46.</span>
+          </div>
+        </article>
+
+        <!-- 文章 3: FLASH TEMPLATES -->
+        <article class="space-y-2 pb-2">
+          <h2 class="text-base sm:text-lg font-bold text-white tracking-wide uppercase">
+            FLASH TEMPLATES
+          </h2>
+          <p class="text-xs sm:text-[13px] text-zinc-300 leading-relaxed pt-1">
+            Consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat. Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat. Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat...
+          </p>
+          <div class="flex justify-end items-center gap-1.5 text-xs text-zinc-400 pt-2 font-mono">
+            <span class="inline-block w-1 h-1 bg-rose-500 rounded-full"></span>
+            <button onclick="notifyMessage('打開文章 3 留言區 (2則留言)')" class="text-rose-400 hover:text-rose-300 hover:underline">
+              Comments(2)
+            </button>
+            <span class="text-zinc-600">|</span>
+            <span class="text-zinc-400">21.02.</span>
+          </div>
+        </article>
+
+      </section>
+    </main>
+
+    <!-- 4. 底部版權區 (完全復刻原圖版權與條款鏈結) -->
+    <footer class="bg-gradient-to-b from-[#101014] to-[#07070a] border-t border-[#262633] py-6 px-4 text-center text-xs text-zinc-400 space-y-1.5">
+      <p>
+        Copyright &copy; 2026. 
+        <a href="javascript:void(0)" onclick="notifyMessage('Flash Templates Archive')" class="text-zinc-300 hover:text-rose-400 underline ml-1">
+          Flash Templates
+        </a>
+      </p>
+      <p class="text-[11px] text-zinc-500 space-x-1">
+        <a href="javascript:void(0)" onclick="notifyMessage('Privacy Policy')" class="text-zinc-400 hover:text-rose-400 underline">Privacy Policy</a>
+        <span>|</span>
+        <a href="javascript:void(0)" onclick="notifyMessage('Terms of Use')" class="text-zinc-400 hover:text-rose-400 underline">Terms of Use</a>
+        <span>|</span>
+        <a href="javascript:void(0)" onclick="notifyMessage('XHTML Validated')" class="text-zinc-400 hover:text-rose-400 underline">XHTML</a>
+        <span>|</span>
+        <a href="javascript:void(0)" onclick="notifyMessage('CSS Validated')" class="text-zinc-400 hover:text-rose-400 underline">CSS</a>
+      </p>
+    </footer>
+
+  </div>
+
+  <!-- 訊息通知小框 (取代原生 alert) -->
+  <div id="msgToast" class="fixed bottom-5 right-5 bg-zinc-900 border border-rose-600 text-white text-xs px-4 py-2.5 rounded shadow-lg transform translate-y-20 opacity-0 transition-all duration-200 pointer-events-none flex items-center gap-2">
+    <i class="fa-solid fa-circle-info text-rose-500"></i>
+    <span id="msgContent">提示訊息</span>
+  </div>
+
+  <script>
+    function notifyMessage(text) {
+      const toast = document.getElementById('msgToast');
+      const content = document.getElementById('msgContent');
+      content.textContent = text;
+      toast.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
+      toast.classList.add('translate-y-0', 'opacity-100');
+
+      setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
+        toast.classList.remove('translate-y-0', 'opacity-100');
+      }, 2600);
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const user = document.getElementById('username').value.trim();
+      if (!user) return;
+
+      document.getElementById('loginInputs').classList.add('hidden');
+      document.getElementById('loginSuccessBlock').classList.remove('hidden');
+      document.getElementById('userEcho').textContent = user;
+      notifyMessage(`歡迎，${user} 登入成功！`);
+    }
+
+    function handleLogout() {
+      document.getElementById('username').value = '';
+      document.getElementById('password').value = '';
+      document.getElementById('loginInputs').classList.remove('hidden');
+      document.getElementById('loginSuccessBlock').classList.add('hidden');
+      notifyMessage('已安全登出。');
+    }
+  </script>
+</body>
+</html>
